@@ -1,3 +1,7 @@
+"""Write 'A Tiny Yawn in a Tiny Box' to the output directory and validate it:
+a whole PNG/JPEG, at most 1 MiB, exactly 1024x1024 pixels.
+"""
+
 import os
 from pathlib import Path
 import shutil
@@ -129,7 +133,8 @@ def main():
     output_dir.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(source, output_dir / "entry.png")
     validate(output_dir / "entry.png")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
